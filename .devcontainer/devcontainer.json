@@ -1,0 +1,64 @@
+{
+  "$schema": "https://raw.githubusercontent.com/devcontainers/spec/main/schemas/devContainer.base.schema.json",
+  "name": "Cadmaster Dev Container",
+
+  "dockerComposeFile": [
+    "../docker-compose.yaml"
+  ],
+
+  "service": "backend",
+  "workspaceFolder": "/backend",
+  "shutdownAction": "stopCompose",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "astral-sh.ty",
+        "charliermarsh.ruff"
+      ],
+
+      "settings": {
+        "python.defaultInterpreterPath": "/opt/venv/bin/python",
+        "python.languageServer": "None",
+
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+          "source.organizeImports": "explicit"
+        },
+
+        "[python]": {
+          "editor.defaultFormatter": "charliermarsh.ruff",
+          "editor.formatOnSave": true
+        },
+
+        "ruff.path": [
+          "/opt/venv/bin/ruff"
+        ],
+        "ruff.format.enable": true,
+        "ruff.lint.enable": true,
+        "ruff.organizeImports": true,
+
+        "ty.importStrategy": "fromEnvironment",
+        "ty.path": [
+          "/opt/venv/bin/ty"
+        ],
+
+        "python.analysis.indexing": false,
+        "python.analysis.languageServerMode": "light",
+        "python.analysis.useLibraryCodeForTypes": false,
+
+        "editor.inlayHints.enabled": "on",
+
+        "files.exclude": {
+          "**/__pycache__": true,
+          "**/*.pyc": true,
+          "**/.ruff_cache": true,
+          "**/.pytest_cache": true
+        },
+
+        "python.linting.enabled": false
+      }
+    }
+  }
+}

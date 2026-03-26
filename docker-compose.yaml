@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:16
+    platform: linux/amd64
+    container_name: meald_db
+    env_file:
+      - .env
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  backend:
+    platform: linux/amd64
+    build: ./backend
+    container_name: meald_app
+    env_file:
+      - .env
+    depends_on:
+      - db
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/backend
+
+volumes:
+  postgres_data:
