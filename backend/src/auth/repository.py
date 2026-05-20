@@ -80,3 +80,38 @@ class UserRepository:
         return [
             UserRead.model_validate(u) for u in result.scalars().all()
         ]
+
+    async def get_avatar(self, user_id: int) -> bytes:
+        result = await self.session.execute(
+            select(User.avatar).where(User.id == user_id)
+        )
+        row = result.one_or_none()
+        if row is None:
+            raise NotFoundError(f"User with id={user_id} not found")
+        if row.avatar is None:
+            raise NotFoundError(f"User with id={user_id} has no avatar")
+        return row.avatar
+
+    async def set_avatar(self, user_id: int, data: bytes) -> None:
+        stmt = (
+            update(User)
+            .where(User.id == user_id)
+            .values(avatar=data)
+            .returning(User.id)
+        )
+        result = await self.session.execute(stmt)
+        if result.scalar_one_or_none() is None:
+            raise NotFoundError(f"User with id={user_id} not found")
+        await self.session.commit()
+
+    async def delete_avatar(self, user_id: int) -> None:
+        stmt = (
+            update(User)
+            .where(User.id == user_id)
+            .values(avatar=None)
+            .returning(User.id)
+        )
+        result = await self.session.execute(stmt)
+        if result.scalar_one_or_none() is None:
+            raise NotFoundError(f"User with id={user_id} not found")
+        await self.session.commit()

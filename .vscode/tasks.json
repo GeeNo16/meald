@@ -1,0 +1,64 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Backend: Запустить",
+      "type": "shell",
+      "command": "python -m uvicorn src.main:app --reload --host 0.0.0.0 --port 8000",
+      "options": { "cwd": "/workspace/backend" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "group": "servers"
+      }
+    },
+    {
+      "label": "Frontend: Запустить",
+      "type": "shell",
+      "command": "flutter run -d web-server --web-port 3000 --web-hostname 0.0.0.0",
+      "options": { "cwd": "/workspace/frontend" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "group": "servers"
+      }
+    },
+    {
+      "label": "Запустить всё",
+      "dependsOn": ["Backend: Запустить", "Frontend: Запустить"],
+      "dependsOrder": "parallel",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "БД: Сбросить",
+      "type": "shell",
+      "command": "python -m src.dropdb",
+      "options": { "cwd": "/workspace/backend" },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "shared",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "БД: Внедрить данные",
+      "type": "shell",
+      "command": "python",
+      "options": { "cwd": "/workspace/backend" },
+      "args": [
+        "-m",
+        "alembic",
+        "-c",
+        "alembic.ini",
+        "upgrade",
+        "head"
+      ],
+      "problemMatcher": [],
+    }
+  ]
+}

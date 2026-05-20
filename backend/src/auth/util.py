@@ -15,7 +15,7 @@ if not all([_SECRET_KEY, _ALGORITHM, _ACCESS_TOKEN_EXPIRE_MINUTES]):
         "ACCESS_TOKEN_EXPIRE_MINUTES"
     )
 
-_TOKEN_TTL = timedelta(minutes=int(_ACCESS_TOKEN_EXPIRE_MINUTES))  # type: ignore[arg-type]
+_TOKEN_TTL = timedelta(minutes=int(_ACCESS_TOKEN_EXPIRE_MINUTES))  # type: ignore[arg-type]  # ty:ignore[invalid-argument-type]
 
 _pwd_context = CryptContext(schemes=["argon2"], deprecated="auto")
 

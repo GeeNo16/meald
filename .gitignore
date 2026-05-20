@@ -1,3 +1,6 @@
 *.env
 *.pyc
 **/__pycache__/
+**/build/
+*.flutter-plugins-dependencies
+*pubspec.lock

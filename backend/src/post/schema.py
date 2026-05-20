@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from pydantic import BaseModel, ConfigDict, Field
 
 
@@ -21,10 +23,34 @@ class PostUpdate(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
+class TrainerReview(BaseModel):
+    trainer_comment: str | None = Field(
+        default=None, min_length=1, max_length=500
+    )
+    trainer_grade: int | None = Field(default=None, ge=1, le=5)
+
+    model_config = ConfigDict(extra="forbid")
+
+
+class PostAuthorShort(BaseModel):
+    id: int
+    name: str
+    surname: str
+
+    model_config = ConfigDict(from_attributes=True)
+
+
 class PostRead(BaseModel):
     id: int
     title: str
     description: str | None
     energy_value: int | None
+    trainer_comment: str | None
+    trainer_grade: int | None
+    is_viewed: bool
+    user_id: int
+    user: PostAuthorShort
+    created_at: datetime
+    last_updated_at: datetime
 
     model_config = ConfigDict(from_attributes=True)

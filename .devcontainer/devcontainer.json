@@ -1,63 +1,95 @@
 {
   "$schema": "https://raw.githubusercontent.com/devcontainers/spec/main/schemas/devContainer.base.schema.json",
-  "name": "Cadmaster Dev Container",
+  "name": "Meald",
 
-  "dockerComposeFile": [
-    "../docker-compose.yaml"
-  ],
-
+  "dockerComposeFile": ["../docker-compose.yaml"],
   "service": "backend",
-  "workspaceFolder": "/backend",
+  "workspaceFolder": "/workspace",
   "shutdownAction": "stopCompose",
+
+  "postCreateCommand": "pip install -r /workspace/backend/dependencies.txt && cd /workspace/frontend && flutter pub get",
 
   "customizations": {
     "vscode": {
       "extensions": [
+        "dart-code.flutter",
+        "dart-code.dart-code",
+
         "ms-python.python",
+        "charliermarsh.ruff",
         "astral-sh.ty",
-        "charliermarsh.ruff"
+
+        "ms-azuretools.vscode-docker",
+
+        "editorconfig.editorconfig",
+        "usernamehw.errorlens",
+        "streetsidesoftware.code-spell-checker",
+        "streetsidesoftware.code-spell-checker-russian",
+        "eamodio.gitlens",
+        "gruntfuggly.todo-tree"
       ],
-
       "settings": {
-        "python.defaultInterpreterPath": "/opt/venv/bin/python",
-        "python.languageServer": "None",
-
         "editor.formatOnSave": true,
+        "editor.rulers": [100],
+        "editor.tabSize": 2,
+        "editor.insertSpaces": true,
+        "editor.bracketPairColorization.enabled": true,
+        "editor.inlayHints.enabled": "on",
         "editor.codeActionsOnSave": {
           "source.organizeImports": "explicit"
         },
-
-        "[python]": {
-          "editor.defaultFormatter": "charliermarsh.ruff",
-          "editor.formatOnSave": true
-        },
-
-        "ruff.path": [
-          "/opt/venv/bin/ruff"
-        ],
-        "ruff.format.enable": true,
-        "ruff.lint.enable": true,
-        "ruff.organizeImports": true,
-
-        "ty.importStrategy": "fromEnvironment",
-        "ty.path": [
-          "/opt/venv/bin/ty"
-        ],
-
-        "python.analysis.indexing": false,
-        "python.analysis.languageServerMode": "light",
-        "python.analysis.useLibraryCodeForTypes": false,
-
-        "editor.inlayHints.enabled": "on",
 
         "files.exclude": {
           "**/__pycache__": true,
           "**/*.pyc": true,
           "**/.ruff_cache": true,
-          "**/.pytest_cache": true
+          "**/.pytest_cache": true,
+          "**/build": false,
+          "**/.dart_tool": true,
+          "**/.flutter-plugins": true,
+          "**/.flutter-plugins-dependencies": true
+        },
+        "files.watcherExclude": {
+          "**/build/**": true,
+          "**/.dart_tool/**": true
         },
 
-        "python.linting.enabled": false
+        "search.exclude": {
+          "**/build": true,
+          "**/.dart_tool": true,
+          "**/node_modules": true,
+          "**/__pycache__": true
+        },
+
+        "python.defaultInterpreterPath": "/opt/venv/bin/python",
+        "python.languageServer": "None",
+        "[python]": {
+          "editor.defaultFormatter": "charliermarsh.ruff",
+          "editor.formatOnSave": true,
+          "editor.tabSize": 4
+        },
+        "ruff.path": ["/opt/venv/bin/ruff"],
+        "ruff.format.enable": true,
+        "ruff.lint.enable": true,
+        "ruff.organizeImports": true,
+        "ty.importStrategy": "fromEnvironment",
+        "ty.path": ["/opt/venv/bin/ty"],
+
+        "[dart]": {
+          "editor.defaultFormatter": "Dart-Code.dart-code",
+          "editor.formatOnSave": true,
+          "editor.tabSize": 2,
+          "editor.selectionHighlight": false,
+          "editor.suggest.snippetsPreventQuickSuggestions": false,
+          "editor.suggestSelection": "first",
+          "editor.tabCompletion": "onlySnippets",
+          "editor.wordBasedSuggestions": "off"
+        },
+        "dart.flutterSdkPath": "/flutter",
+        "dart.lineLength": 100,
+        "dart.showTodos": true,
+
+        "docker.defaultRegistryPath": ""
       }
     }
   }

@@ -10,6 +10,9 @@ from src.exceptions import (
     ValidationError,
 )
 
+_MAX_IMAGE_SIZE = 10 * 1024 * 1024  # 10 MB
+_ALLOWED_CONTENT_TYPES = {"image/jpeg", "image/png", "image/webp"}
+
 
 @dataclass(frozen=True)
 class CurrentUser:
@@ -78,7 +81,7 @@ class UserService:
                     "Trainer cannot have a trainer_id"
                 )
 
-            trainer = await self.repo.get_by_id(data.trainer_id)  # type: ignore[arg-type]
+            trainer = await self.repo.get_by_id(data.trainer_id)  # type: ignore[arg-type]  # ty:ignore[invalid-argument-type]
             if trainer.role != "trainer":
                 raise ValidationError(
                     "trainer_id must reference a trainer"
@@ -117,3 +120,50 @@ class UserService:
         return list(
             await self.repo.get_trainees_by_trainer_id(trainer_id)
         )
+
+    def _validate_image(self, data: bytes, content_type: str) -> None:
+        if content_type not in _ALLOWED_CONTENT_TYPES:
+            raise ValidationError(
+                f"Unsupported image type '{content_type}'. "
+                f"Allowed: {', '.join(_ALLOWED_CONTENT_TYPES)}"
+            )
+        if len(data) > _MAX_IMAGE_SIZE:
+            raise ValidationError("Image size exceeds the 10 MB limit")
+
+    async def get_avatar(
+        self, user_id: int, current: CurrentUser
+    ) -> bytes:
+        await self.get_user(user_id, current)
+        return await self.repo.get_avatar(user_id)
+
+    async def upload_avatar(
+        self,
+        user_id: int,
+        data: bytes,
+        content_type: str,
+        current: CurrentUser,
+    ) -> None:
+        if current.id != user_id:
+            raise AccessDeniedError(
+                "You can only upload your own avatar"
+            )
+        self._validate_image(data, content_type)
+        await self.repo.set_avatar(user_id, data)
+
+    async def update_avatar(
+        self,
+        user_id: int,
+        data: bytes,
+        content_type: str,
+        current: CurrentUser,
+    ) -> None:
+        await self.upload_avatar(user_id, data, content_type, current)
+
+    async def delete_avatar(
+        self, user_id: int, current: CurrentUser
+    ) -> None:
+        if current.id != user_id:
+            raise AccessDeniedError(
+                "You can only delete your own avatar"
+            )
+        await self.repo.delete_avatar(user_id)

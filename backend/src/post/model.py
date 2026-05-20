@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import ForeignKey, func
+from sqlalchemy import ForeignKey, LargeBinary, Text, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.auth.model import User
@@ -15,6 +15,12 @@ class Post(Base):
     title: Mapped[str] = mapped_column(nullable=False)
     description: Mapped[str | None] = mapped_column(nullable=True)
     energy_value: Mapped[int | None] = mapped_column(nullable=True)
+    picture: Mapped[bytes | None] = mapped_column(LargeBinary, nullable=True)
+
+    # Trainer review fields
+    trainer_comment: Mapped[str | None] = mapped_column(Text, nullable=True)
+    trainer_grade: Mapped[int | None] = mapped_column(nullable=True)  # 1-5
+    is_viewed: Mapped[bool] = mapped_column(nullable=False, default=False)
 
     user_id: Mapped[int] = mapped_column(
         ForeignKey("user.id", ondelete="CASCADE"), nullable=False

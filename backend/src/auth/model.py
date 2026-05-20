@@ -1,6 +1,12 @@
 from datetime import datetime
 
-from sqlalchemy import CheckConstraint, Enum, ForeignKey, func
+from sqlalchemy import (
+    CheckConstraint,
+    Enum,
+    ForeignKey,
+    LargeBinary,
+    func,
+)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.auth.schema import Roles
@@ -25,6 +31,10 @@ class User(Base):
     age: Mapped[int | None] = mapped_column(nullable=True)
     weight: Mapped[int | None] = mapped_column(nullable=True)
     height: Mapped[int | None] = mapped_column(nullable=True)
+
+    avatar: Mapped[bytes | None] = mapped_column(
+        LargeBinary, nullable=True
+    )
 
     trainer_id: Mapped[int | None] = mapped_column(
         ForeignKey("user.id", ondelete="SET NULL"), nullable=True
